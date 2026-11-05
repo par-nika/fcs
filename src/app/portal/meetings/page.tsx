@@ -1,48 +1,13 @@
 import PortalSection from "@/components/PortalSection";
-
-type Meeting = {
-  id: number;
-  title: string;
-  date: string;
-  time: string;
-  location: string;
-  type: string;
-  status: "Upcoming" | "Completed";
-};
-
-const meetings: Meeting[] = [
-  {
-    id: 1,
-    title: "Chapter team meeting",
-    date: "2026-11-10",
-    time: "16:00–17:00",
-    location: "Lisbon campus",
-    type: "Chapter",
-    status: "Upcoming",
-  },
-  {
-    id: 2,
-    title: "Consulting case workshop",
-    date: "2026-11-13",
-    time: "14:00–16:00",
-    location: "Room to be announced",
-    type: "Learning",
-    status: "Upcoming",
-  },
-  {
-    id: 3,
-    title: "Society introduction",
-    date: "2026-10-20",
-    time: "15:00–16:00",
-    location: "Lisbon campus",
-    type: "General",
-    status: "Completed",
-  },
-];
+import { meetings, type Meeting } from "@/lib/meetings";
+import Link from "next/link";
 
 function MeetingCard({ meeting }: { meeting: Meeting }) {
   return (
-    <article className="border border-[#171352]/15 bg-[#f8f7f2] p-5">
+    <Link
+      href={`/portal/meetings/${meeting.id}`}
+      className="block border border-[#171352]/15 bg-[#f8f7f2] p-5 transition-colors hover:border-[#1800ad]/50"
+    >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-[#1800ad]">
@@ -70,16 +35,22 @@ function MeetingCard({ meeting }: { meeting: Meeting }) {
           <span className="font-semibold text-[#242424]">Date:</span>{" "}
           {meeting.date}
         </p>
+
         <p>
           <span className="font-semibold text-[#242424]">Time:</span>{" "}
           {meeting.time}
         </p>
+
         <p>
           <span className="font-semibold text-[#242424]">Location:</span>{" "}
           {meeting.location}
         </p>
       </div>
-    </article>
+
+      <span className="mt-5 inline-block text-sm font-semibold text-[#1800ad]">
+        View meeting →
+      </span>
+    </Link>
   );
 }
 
