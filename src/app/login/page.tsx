@@ -32,7 +32,7 @@ export default function LoginPage() {
       return;
     }
 
-    router.push("/portal/pending");
+    router.push("/portal");
     router.refresh();
   }
 
