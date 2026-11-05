@@ -1,4 +1,5 @@
 import Navbar from "@/components/Navbar";
+import ChapterCard from "@/components/ChapterCard";
 
 export default function Home() {
   return (
@@ -57,17 +58,7 @@ export default function Home() {
 
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           {["Lisbon", "Paris", "Berlin"].map((chapter) => (
-            <article
-              key={chapter}
-              className="border border-[#171352]/15 bg-[#f8f7f2] p-6"
-            >
-              <h3 className="text-lg font-semibold text-[#171352]">
-                {chapter}
-              </h3>
-              <p className="mt-2 text-sm text-[#242424]/70">
-                Chapter information coming soon.
-              </p>
-            </article>
+            <ChapterCard key={chapter} name={chapter} />
           ))}
         </div>
       </section>
