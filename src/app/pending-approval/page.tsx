@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
+import { Button } from "@/components/ui";
 import { getCurrentMember, isApproved } from "@/lib/auth";
 import AccountStatusCard from "@/components/AccountStatusCard";
 import MembershipError from "@/components/MembershipError";
@@ -28,18 +28,10 @@ export default async function PendingApprovalPage() {
       email={member.user.email}
       actions={
         <>
-          <Link
-            href="/portal"
-            className="inline-block rounded-lg bg-[#171352] px-5 py-3 font-bold text-white hover:bg-[#1800ad]"
-          >
-            Check again
-          </Link>
-          <Link
-            href="/"
-            className="inline-block rounded-lg border border-[#171352]/30 px-5 py-3 font-bold text-[#171352] hover:border-[#1800ad] hover:text-[#1800ad]"
-          >
+          <Button href="/portal">Check again</Button>
+          <Button href="/" variant="secondary">
             Back to FCS
-          </Link>
+          </Button>
           <SignOutButton />
         </>
       }
@@ -48,7 +40,7 @@ export default async function PendingApprovalPage() {
         Your email is confirmed. Your FCS membership is waiting for approval
         from an administrator.
       </p>
-      <p className="text-sm leading-6 text-[#5b5b5b]">
+      <p className="text-sm leading-6 text-muted">
         Once you&apos;re approved, select &ldquo;Check again&rdquo; or sign in
         to open the member portal.
       </p>

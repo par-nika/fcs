@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Button } from "@/components/ui";
 import AccountStatusCard from "@/components/AccountStatusCard";
 import SignOutButton from "@/components/SignOutButton";
 
@@ -11,12 +11,7 @@ export default function MembershipError({ email }: { email?: string }) {
       email={email}
       actions={
         <>
-          <Link
-            href="/portal"
-            className="inline-block rounded-lg bg-[#171352] px-5 py-3 font-bold text-white hover:bg-[#1800ad]"
-          >
-            Try again
-          </Link>
+          <Button href="/portal">Try again</Button>
           <SignOutButton />
         </>
       }

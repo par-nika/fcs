@@ -11,7 +11,8 @@ export default function SignOutButton({ className }: SignOutButtonProps) {
         type="submit"
         className={
           className ??
-          "rounded-lg border border-[#171352]/30 px-5 py-3 font-bold text-[#171352] hover:border-[#1800ad] hover:text-[#1800ad]"
+          // Matches <Button variant="secondary">.
+          "inline-flex min-h-11 items-center justify-center border border-navy px-6 py-3.5 text-[15px] font-bold leading-none text-navy transition-colors hover:border-blue hover:text-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
         }
       >
         Sign out

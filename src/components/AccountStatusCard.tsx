@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import AuthShell from "@/components/AuthShell";
 
 type AccountStatusCardProps = {
   title: string;
@@ -16,20 +17,20 @@ export default function AccountStatusCard({
   actions,
 }: AccountStatusCardProps) {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#f4efea] px-6 py-12">
-      <div className="w-full max-w-lg rounded-2xl bg-[#f8f7f2] p-8 shadow-sm">
-        <h1 className="font-heading text-4xl text-[#171352]">{title}</h1>
+    <AuthShell width="lg">
+      <h1 className="font-heading text-[2.75rem] font-extrabold uppercase leading-[0.95] text-navy">
+        {title}
+      </h1>
 
-        <div className="mt-4 space-y-4 leading-7 text-[#242424]">
-          {children}
-        </div>
+      <div className="mt-4 space-y-4 leading-7 text-ink">{children}</div>
 
-        {email && (
-          <p className="mt-4 text-sm text-[#5b5b5b]">Signed in as {email}</p>
-        )}
+      {email && (
+        <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+          Signed in as <span className="normal-case tracking-normal">{email}</span>
+        </p>
+      )}
 
-        {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
-      </div>
-    </main>
+      {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
+    </AuthShell>
   );
 }

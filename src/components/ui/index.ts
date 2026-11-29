@@ -11,3 +11,4 @@ export { default as BinderClip } from "./BinderClip";
 export { default as Tape } from "./Tape";
 export { default as Logo } from "./Logo";
 export { cn } from "./cn";
+export { fieldLabel, fieldInput, formMessage } from "./form";
