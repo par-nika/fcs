@@ -1,19 +1,20 @@
+import { pages } from "@/content/pages";
 import PublicPage from "@/components/PublicPage";
+import { Section } from "@/components/ui";
 
 export default function AboutPage() {
+  const { header, mission } = pages.about;
+
   return (
-    <PublicPage
-      title="About FCS"
-      description="Learn about our society, our mission, and how we approach consulting through collaboration and learning by doing."
-    >
-      <section className="max-w-3xl border-t border-[#171352]/15 pt-8">
-        <h2 className="text-2xl font-bold text-[#171352]">
-          Our mission and approach
+    <PublicPage title={header.title} description={header.description}>
+      <Section innerClassName="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-16">
+        <h2 className="font-heading text-[clamp(2.25rem,4vw,3.25rem)] font-bold uppercase leading-[0.96] text-navy">
+          {mission.title}
         </h2>
-        <p className="mt-4 leading-7 text-[#242424]/75">
-          Content about the society’s mission, values, and approach will go here.
-        </p>
-      </section>
+        <div className="border-y border-navy py-7">
+          <p className="text-lg leading-relaxed text-muted">{mission.body}</p>
+        </div>
+      </Section>
     </PublicPage>
   );
 }
