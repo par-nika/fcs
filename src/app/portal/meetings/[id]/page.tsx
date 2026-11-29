@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { use, useState } from "react";
 import Link from "next/link";
 import { meetings } from "@/lib/meetings";
 
@@ -9,23 +9,16 @@ export default function MeetingDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const [meetingId, setMeetingId] = useState<string | null>(null);
+  // React 19: `use` unwraps the route params promise.
+  const { id } = use(params);
   const [notes, setNotes] = useState("");
   const [attendance, setAttendance] = useState("Not recorded");
 
-  // Resolve the dynamic route parameter.
-  if (meetingId === null) {
-    params.then(({ id }) => setMeetingId(id));
-    return <p className="p-8 text-[#242424]/70">Loading meeting...</p>;
-  }
-
-  const meeting = meetings.find(
-    (item) => item.id === Number(meetingId),
-  );
+  const meeting = meetings.find((item) => item.id === Number(id));
 
   if (!meeting) {
     return (
-      <main className="p-8">
+      <div>
         <h1 className="text-2xl font-bold text-[#171352]">
           Meeting not found
         </h1>
@@ -35,12 +28,12 @@ export default function MeetingDetailPage({
         >
           Back to meetings
         </Link>
-      </main>
+      </div>
     );
   }
 
   return (
-    <main className="mx-auto max-w-4xl px-6 py-12">
+    <div className="mx-auto max-w-4xl">
       <Link
         href="/portal/meetings"
         className="text-sm font-semibold text-[#1800ad] hover:underline"
@@ -114,6 +107,6 @@ export default function MeetingDetailPage({
           this page. Saving will be added with the backend.
         </p>
       </section>
-    </main>
+    </div>
   );
 }
