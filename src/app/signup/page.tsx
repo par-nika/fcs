@@ -54,7 +54,7 @@ export default function SignupPage() {
     <main className="flex min-h-screen items-center justify-center bg-[#f4efea] px-6 py-12">
       <div className="w-full max-w-md rounded-2xl bg-[#f8f7f2] p-8 shadow-sm">
         <Link href="/" className="text-sm font-bold text-[#1800ad]">
-          ← Forward Consulting Society
+          ← {"Forward's Consulting Society"}
         </Link>
 
         <h1 className="mt-8 font-heading text-4xl text-[#171352]">
