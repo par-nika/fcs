@@ -1,42 +1,57 @@
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { redirect } from "next/navigation";
+import { getCurrentMember, isApproved } from "@/lib/auth";
+import AccountStatusCard from "@/components/AccountStatusCard";
+import MembershipError from "@/components/MembershipError";
+import SignOutButton from "@/components/SignOutButton";
 
-export default async function PendingPage() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+export default async function PendingApprovalPage() {
+  const member = await getCurrentMember();
+
+  // Signed-out visitors have nothing to wait for. Send them to login.
+  if (!member.user) {
+    redirect("/login");
+  }
+
+  if (member.error) {
+    return <MembershipError email={member.user.email} />;
+  }
+
+  // Already approved: go straight to the portal.
+  if (isApproved(member)) {
+    redirect("/portal");
+  }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#f4efea] px-6 py-12">
-      <div className="w-full max-w-lg rounded-2xl bg-[#f8f7f2] p-8 shadow-sm">
-        <h1 className="font-heading text-4xl text-[#171352]">
-          Awaiting approval
-        </h1>
-
-        <p className="mt-4 leading-7 text-[#242424]">
-          Your email has been confirmed. Your FCS membership is still awaiting
-          approval from an administrator.
-        </p>
-
-        {user?.email && (
-          <p className="mt-3 text-sm text-[#5b5b5b]">
-            Signed in as {user.email}
-          </p>
-        )}
-
-        <p className="mt-4 text-sm leading-6 text-[#5b5b5b]">
-          Once your membership is approved, you’ll be able to access the member
-          portal.
-        </p>
-
-        <Link
-          href="/"
-          className="mt-8 inline-block rounded-lg bg-[#171352] px-5 py-3 font-bold text-white hover:bg-[#1800ad]"
-        >
-          Back to FCS
-        </Link>
-      </div>
-    </main>
+    <AccountStatusCard
+      title="Awaiting approval"
+      email={member.user.email}
+      actions={
+        <>
+          <Link
+            href="/portal"
+            className="inline-block rounded-lg bg-[#171352] px-5 py-3 font-bold text-white hover:bg-[#1800ad]"
+          >
+            Check again
+          </Link>
+          <Link
+            href="/"
+            className="inline-block rounded-lg border border-[#171352]/30 px-5 py-3 font-bold text-[#171352] hover:border-[#1800ad] hover:text-[#1800ad]"
+          >
+            Back to FCS
+          </Link>
+          <SignOutButton />
+        </>
+      }
+    >
+      <p>
+        Your email is confirmed. Your FCS membership is waiting for approval
+        from an administrator.
+      </p>
+      <p className="text-sm leading-6 text-[#5b5b5b]">
+        Once you&apos;re approved, select &ldquo;Check again&rdquo; or sign in
+        to open the member portal.
+      </p>
+    </AccountStatusCard>
   );
 }

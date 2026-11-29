@@ -1,3 +1,5 @@
+import SignOutButton from "@/components/SignOutButton";
+
 const portalLinks = [
     { label: "Dashboard", href: "/portal/dashboard" },
     { label: "My profile", href: "/portal/profile" },
@@ -30,6 +32,10 @@ const portalLinks = [
             </a>
           ))}
         </nav>
+
+        <div className="mt-4 border-t border-[#171352]/15 pt-4 md:mt-6">
+          <SignOutButton className="rounded px-3 py-2 text-sm text-[#242424]/75 hover:bg-[#171352]/10 hover:text-[#171352]" />
+        </div>
       </aside>
     );
   }

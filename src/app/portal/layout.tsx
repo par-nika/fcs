@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentMember, isApproved } from "@/lib/auth";
+import MembershipError from "@/components/MembershipError";
 import PortalSidebar from "@/components/PortalSidebar";
 
 export default async function PortalLayout({
@@ -7,31 +8,21 @@ export default async function PortalLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const supabase = await createClient();
+  const member = await getCurrentMember();
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  // Redirect signed-out visitors to the login page.
-  if (!user) {
+  // Signed-out visitors go to the login page.
+  if (!member.user) {
     redirect("/login");
   }
 
-  // Check the user's membership approval status.
-  const { data: membership, error } = await supabase
-    .from("memberships")
-    .select("status")
-    .eq("user_id", user.id)
-    .maybeSingle();
-
-  // If the membership cannot be found or queried, deny portal access.
-  if (error || !membership) {
-    redirect("/pending-approval");
+  // The lookup failed: show an error rather than pretending they're pending.
+  if (member.error) {
+    return <MembershipError email={member.user.email} />;
   }
 
-  // Only approved members can access the portal.
-  if (membership.status !== "approved") {
+  // Only approved members can use the portal. This includes users with no
+  // membership row at all.
+  if (!isApproved(member)) {
     redirect("/pending-approval");
   }
 
