@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { getCurrentMember, isApproved } from "@/lib/auth";
+import { getCurrentMember, isAdmin, isApproved } from "@/lib/auth";
 import MembershipError from "@/components/MembershipError";
 import PortalSidebar from "@/components/PortalSidebar";
 
@@ -28,7 +28,7 @@ export default async function PortalLayout({
 
   return (
     <div className="min-h-screen bg-[#f4efea] md:flex">
-      <PortalSidebar />
+      <PortalSidebar showAdmin={isAdmin(member)} />
 
       <main className="min-w-0 flex-1 p-6 md:p-10">
         {children}

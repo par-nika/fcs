@@ -2,8 +2,12 @@ import { cache } from "react";
 import type { User } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 
+export type MembershipStatus = "pending" | "approved";
+export type MembershipRole = "member" | "admin";
+
 export type Membership = {
-  status: string;
+  status: MembershipStatus;
+  role: MembershipRole;
 };
 
 export type CurrentMember =
@@ -34,9 +38,9 @@ export const getCurrentMember = cache(async (): Promise<CurrentMember> => {
 
   const { data, error } = await supabase
     .from("memberships")
-    .select("status")
+    .select("status, role")
     .eq("user_id", user.id)
-    .maybeSingle();
+    .maybeSingle<Membership>();
 
   if (error) {
     console.error("Failed to load membership", {
@@ -50,6 +54,16 @@ export const getCurrentMember = cache(async (): Promise<CurrentMember> => {
   return { user, membership: data, error: false };
 });
 
-export function isApproved(member: CurrentMember) {
+// A signed-in user whose membership row was loaded.
+type MemberWithMembership = { user: User; membership: Membership; error: false };
+
+export function isApproved(
+  member: CurrentMember,
+): member is MemberWithMembership {
   return member.membership?.status === "approved";
+}
+
+// Matches public.is_admin() in the database: admins must also be approved.
+export function isAdmin(member: CurrentMember): member is MemberWithMembership {
+  return isApproved(member) && member.membership.role === "admin";
 }
