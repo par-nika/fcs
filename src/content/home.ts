@@ -26,13 +26,6 @@ export type WhatWeDoContent = {
   items: { no: string; title: string; body: string }[];
 };
 
-export type TeamContent = {
-  kicker: string;
-  title: string;
-  link: Link;
-  people: { no: string; city: string; name: string; role: string }[];
-};
-
 export type ChaptersContent = {
   kicker: string;
   title: string;
@@ -66,7 +59,6 @@ export type MembershipContent = {
 export const home: {
   hero: HeroContent;
   whatWeDo: WhatWeDoContent;
-  team: TeamContent;
   chapters: ChaptersContent;
   speakerSeries: SpeakerSeriesContent;
   news: NewsContent;
@@ -78,7 +70,8 @@ export const home: {
       "Bridging the gap between the consulting industry and Forward College students.",
     intro:
       "A student-led society running workshops, speaker sessions and project work across our chapters in Lisbon, Paris and Berlin.",
-    primary: { label: "Meet the people", href: "#people" },
+    // The team section lives on the About page.
+    primary: { label: "Meet the people", href: "/about#people" },
     secondary: { label: "Explore chapters", href: "#chapters" },
     photoLabel: "Photo — members mid-conversation, candid, warm light",
     photoCaption: "[Lisbon chapter, date]",
@@ -103,18 +96,6 @@ export const home: {
         title: "Professional Consulting Insights",
         body: "Our speaker series: conversations with practitioners from across the industry.",
       },
-    ],
-  },
-
-  team: {
-    kicker: "The people",
-    title: "Meet the team",
-    link: { label: "All chapter teams", href: "/chapters" },
-    people: [
-      { no: "01", city: "Lisbon", name: "[Name Surname]", role: "[Founder & President]" },
-      { no: "02", city: "Paris", name: "[Name Surname]", role: "[Chapter lead]" },
-      { no: "03", city: "Berlin", name: "[Name Surname]", role: "[Chapter lead]" },
-      { no: "04", city: "Lisbon", name: "[Name Surname]", role: "[Head of Learning Track]" },
     ],
   },
 

@@ -1,4 +1,4 @@
-import type { TeamContent } from "@/content/home";
+import type { TeamContent } from "@/content/pages";
 import {
   BinderClip,
   Button,

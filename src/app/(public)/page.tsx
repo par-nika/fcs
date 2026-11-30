@@ -1,7 +1,6 @@
 import { home } from "@/content/home";
 import Hero from "@/components/home/Hero";
 import WhatWeDo from "@/components/home/WhatWeDo";
-import Team from "@/components/home/Team";
 import Chapters from "@/components/home/Chapters";
 import SpeakerSeries from "@/components/home/SpeakerSeries";
 import News from "@/components/home/News";
@@ -16,7 +15,6 @@ export default function HomePage() {
     <>
       <Hero content={home.hero} />
       <WhatWeDo content={home.whatWeDo} />
-      <Team content={home.team} />
       <Chapters content={home.chapters} />
       <SpeakerSeries content={home.speakerSeries} />
       <News content={home.news} />

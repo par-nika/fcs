@@ -1,9 +1,10 @@
 import { pages } from "@/content/pages";
 import PublicPage from "@/components/PublicPage";
+import Team from "@/components/about/Team";
 import { Section } from "@/components/ui";
 
 export default function AboutPage() {
-  const { header, mission } = pages.about;
+  const { header, mission, team } = pages.about;
 
   return (
     <PublicPage title={header.title} description={header.description}>
@@ -15,6 +16,9 @@ export default function AboutPage() {
           <p className="text-lg leading-relaxed text-muted">{mission.body}</p>
         </div>
       </Section>
+
+      {/* id="people": the homepage's "Meet the people" button links here. */}
+      <Team content={team} />
     </PublicPage>
   );
 }

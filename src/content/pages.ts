@@ -9,6 +9,13 @@ export type PageHeader = {
   description: string;
 };
 
+export type TeamContent = {
+  kicker: string;
+  title: string;
+  link: { label: string; href: string };
+  people: { no: string; city: string; name: string; role: string }[];
+};
+
 export const pages = {
   about: {
     header: {
@@ -20,6 +27,17 @@ export const pages = {
       title: "Our mission and approach",
       body: "Content about the society’s mission, values, and approach will go here.",
     },
+    team: {
+      kicker: "The people",
+      title: "Meet the team",
+      link: { label: "All chapter teams", href: "/chapters" },
+      people: [
+        { no: "01", city: "Lisbon", name: "[Name Surname]", role: "[Founder & President]" },
+        { no: "02", city: "Paris", name: "[Name Surname]", role: "[Chapter lead]" },
+        { no: "03", city: "Berlin", name: "[Name Surname]", role: "[Chapter lead]" },
+        { no: "04", city: "Lisbon", name: "[Name Surname]", role: "[Head of Learning Track]" },
+      ],
+    } satisfies TeamContent,
   },
 
   chapters: {
