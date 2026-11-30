@@ -16,7 +16,9 @@
 
   /* Paper resting on a light page / lifted off a dark material ground. */
   --shadow-paper: 0 1px 0 rgb(23 19 82 / 0.08), 0 12px 28px rgb(23 19 82 / 0.08);
-  --shadow-print: 0 2px 2px rgb(0 0 0 / 0.12), 0 24px 56px rgb(0 0 0 / 0.4);
+  /* Two layers: a tight contact shadow plus a soft lift. The big shadow's
+     blur is kept moderate, with negative spread so it still reaches down. */
+  --shadow-print: 0 2px 2px rgb(0 0 0 / 0.14), 0 18px 32px -6px rgb(0 0 0 / 0.42);
 
   /* Content width used by <Section>: max-w-site. */
   --container-site: 77.5rem; /* 1240px */
@@ -39,31 +41,28 @@
 
 /*
  * Material grounds for dark/textured bands (used by <Section tone="…">).
- * The grain is a tiny inline SVG noise tile, so there are no image files
- * to load. Real photography replaces these where it exists.
+ * The grain is a few small tileable PNGs in public/textures/, made by
+ * scripts/generate-textures.mjs. Each PNG is black with varying alpha and
+ * is painted normally (no blend modes): it darkens the base colour pixel by
+ * pixel. The base colours are slightly brighter than the visible result to
+ * make up for that; the script prints them. Real photography replaces these
+ * where it exists.
  */
 @utility ground-leather {
   background-color: var(--color-leather);
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.35'/%3E%3C/svg%3E"),
-    radial-gradient(120% 90% at 30% 20%, #3a2c25 0%, #241b17 55%, #140f0d 100%);
-  background-blend-mode: overlay, normal;
+    url("/textures/leather-grain.png"),
+    radial-gradient(120% 90% at 30% 20%, #47362d 0%, #2c211c 55%, #181210 100%);
 }
 
 @utility ground-concrete {
-  background-color: #3b3a38;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.035' numOctaves='5' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)' opacity='0.7'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.3'/%3E%3C/svg%3E");
-  background-blend-mode: overlay, overlay;
+  background-color: #63615e;
+  background-image: url("/textures/concrete-mottle.png"), url("/textures/concrete-grain.png");
 }
 
 @utility ground-wall {
-  background-color: #b9b3aa;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)' opacity='0.35'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.25'/%3E%3C/svg%3E");
-  background-blend-mode: multiply, multiply;
+  background-color: #b7b1a8;
+  background-image: url("/textures/wall-mottle.png"), url("/textures/wall-grain.png");
 }
 
 /*
