@@ -63,7 +63,9 @@ export function splitUpcomingAndPast(meetings: Meeting[], now = Date.now()) {
 
 // Display -------------------------------------------------------------------
 
-export function formatMeetingDate(meeting: Meeting) {
+export function formatMeetingDate(
+  meeting: Pick<Meeting, "starts_at" | "timezone">,
+) {
   return new Intl.DateTimeFormat("en-GB", {
     timeZone: meeting.timezone,
     weekday: "short",
