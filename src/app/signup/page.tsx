@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { CHAPTERS, CHAPTER_LABELS, isChapter } from "@/lib/chapters";
 import AuthShell from "@/components/AuthShell";
 import {
   Button,
@@ -15,6 +16,7 @@ import {
 export default function SignupPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [chapter, setChapter] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -26,6 +28,11 @@ export default function SignupPage() {
 
     if (!normalizedEmail.endsWith("@forward-college.eu")) {
       setMessage("Please use your @forward-college.eu email address.");
+      return;
+    }
+
+    if (!isChapter(chapter)) {
+      setMessage("Please choose your chapter.");
       return;
     }
 
@@ -43,6 +50,8 @@ export default function SignupPage() {
       password,
       options: {
         emailRedirectTo: `${window.location.origin}/auth/confirm`,
+        // Copied into memberships.chapter by the sign-up trigger.
+        data: { chapter },
       },
     });
 
@@ -81,6 +90,25 @@ export default function SignupPage() {
             placeholder="you@forward-college.eu"
             className={fieldInput}
           />
+        </label>
+
+        <label className={fieldLabel}>
+          Chapter
+          <select
+            required
+            value={chapter}
+            onChange={(event) => setChapter(event.target.value)}
+            className={fieldInput}
+          >
+            <option value="" disabled>
+              Choose your chapter
+            </option>
+            {CHAPTERS.map((value) => (
+              <option key={value} value={value}>
+                {CHAPTER_LABELS[value]}
+              </option>
+            ))}
+          </select>
         </label>
 
         <label className={fieldLabel}>
