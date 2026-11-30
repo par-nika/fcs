@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Kicker } from "@/components/ui";
 
 type PortalSectionProps = {
   title: string;
@@ -14,18 +15,16 @@ export default function PortalSection({
   children,
 }: PortalSectionProps) {
   return (
-    <div className="mx-auto max-w-6xl">
-      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#1800ad]">
-        Member portal
-      </p>
+    <div className="mx-auto max-w-[1120px]">
+      <Kicker>Member portal</Kicker>
 
-      <h1 className="mt-3 text-4xl font-bold text-[#171352]">{title}</h1>
+      <h1 className="mt-3 font-heading text-[clamp(2.75rem,5vw,4rem)] font-extrabold uppercase leading-[0.95] text-navy">
+        {title}
+      </h1>
 
-      <p className="mt-4 max-w-2xl leading-7 text-[#242424]/75">
-        {description}
-      </p>
+      <p className="mt-4 max-w-2xl leading-relaxed text-muted">{description}</p>
 
-      <section className="mt-10">{children}</section>
+      <section className="mt-10 border-t border-navy pt-10">{children}</section>
     </div>
   );
 }

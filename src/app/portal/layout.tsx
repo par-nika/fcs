@@ -27,10 +27,10 @@ export default async function PortalLayout({
   }
 
   return (
-    <div className="min-h-screen bg-[#f4efea] md:flex">
-      <PortalSidebar showAdmin={isAdmin(member)} />
+    <div className="min-h-screen bg-paper md:flex">
+      <PortalSidebar showAdmin={isAdmin(member)} email={member.user.email} />
 
-      <main className="min-w-0 flex-1 p-6 md:p-10">
+      <main className="min-w-0 flex-1 px-5 pt-10 pb-18 sm:px-8 md:px-12 md:pt-12">
         {children}
       </main>
     </div>
